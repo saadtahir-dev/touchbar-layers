@@ -7,26 +7,6 @@
       "items": [
         {
           "type": "appIcon",
-          "app": "/Applications/ChatGPT.app",
-          "onTap": {
-            "action": "launchApp",
-            "app": "/Applications/ChatGPT.app"
-          },
-          "width": 36
-        },
-        {
-          "type": "quota",
-          "provider": "codex",
-          "onTap": {
-            "action": "openURL",
-            "url": "codex://"
-          },
-          "onLongPress": {
-            "action": "refreshQuota"
-          }
-        },
-        {
-          "type": "appIcon",
           "app": "/Applications/Claude.app",
           "onTap": {
             "action": "launchApp",
