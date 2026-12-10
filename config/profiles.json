@@ -4,26 +4,7 @@
       "id": "ai",
       "name": "AI",
       "items": [
-        {
-          "type": "appIcon",
-          "app": "/Applications/Claude.app",
-          "onTap": {
-            "action": "launchApp",
-            "app": "/Applications/Claude.app"
-          },
-          "width": 36
-        },
-        {
-          "type": "quota",
-          "provider": "claude",
-          "onTap": {
-            "action": "launchApp",
-            "app": "/Applications/Claude.app"
-          },
-          "onLongPress": {
-            "action": "refreshQuota"
-          }
-        }
+        { "type": "tools" }
       ]
     },
     {
