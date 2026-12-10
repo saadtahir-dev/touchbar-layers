@@ -81,12 +81,11 @@ verify_agents() {
   fi
 }
 trap 'echo "Ошибка установки, возвращаю фоновые процессы" >&2; start_agents' ERR
-AGENT_LIST="quota app claude-probe"  # если что-то сломается до шага 6, поднимем то, что было
 for a in app quota claude-probe; do launchctl bootout "gui/$UIDN/com.touchbarlayers.$a" 2>/dev/null || true; done
 rm -rf "$APP" "$RUNTIME"; mv "$APP.new" "$APP"; mv "$RUNTIME.new" "$RUNTIME"
 
 render() { sed -e "s#__NODE__#$NODE#g" -e "s#__DIR__#$RUNTIME#g" -e "s#__APP__#$APP#g" -e "s#__HOME__#$HOME#g" "$1" > "$2"; }
-for a in app quota claude-probe; do render "$ROOT/com.touchbarlayers.$a.plist" "$AGENTS/com.touchbarlayers.$a.plist"; done
+for a in app quota; do render "$ROOT/com.touchbarlayers.$a.plist" "$AGENTS/com.touchbarlayers.$a.plist"; done
 
 # 5. Кнопки меню Fn (не трогает уже существующие одинаковые — галочки сохраняются).
 say "кнопки меню Fn"
@@ -120,8 +119,8 @@ PY
 CLAUDE_RC=$?
 set -e
 case $CLAUDE_RC in
-  0) AGENT_LIST="quota app claude-probe" ;;
-  3) rm -f "$AGENTS/com.touchbarlayers.claude-probe.plist" ;;
+  # The Claude probe stays off: it spends quota, and normal sessions already feed the status line.
+  0|3) rm -f "$AGENTS/com.touchbarlayers.claude-probe.plist" ;;
   *) rm -f "$AGENTS/com.touchbarlayers.claude-probe.plist"
      say "не удалось подключить строку состояния Claude Code (проверьте ~/.claude/settings.json); проверка Claude выключена, остальное установлено" ;;
 esac
