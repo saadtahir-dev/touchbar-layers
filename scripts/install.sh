@@ -55,7 +55,8 @@ cp "$ROOT"/scripts/{claude-probe.py,claude-statusline.mjs,claude-cli.sh,l10n.sh,
 cp "$ROOT/scripts/claude-statusline.mjs" "$SUPPORT/bin/"
 [ -f "$SUPPORT/settings.json" ] || cp "$ROOT/config/settings.json" "$SUPPORT/settings.json"
 # Свою раскладку не затираем: стандартную кладём, только если своей нет (или по --reset-profiles).
-if [ ! -f "$SUPPORT/profiles.json" ] || [ "${1:-}" = "--reset-profiles" ]; then cp "$ROOT/config/profiles.json" "$SUPPORT/profiles.json"; fi
+# A layout that still equals the default of the installed version was never edited, so it gets the new default.
+if [ ! -f "$SUPPORT/profiles.json" ] || [ "${1:-}" = "--reset-profiles" ] || cmp -s "$RUNTIME/config/profiles.json" "$SUPPORT/profiles.json"; then cp "$ROOT/config/profiles.json" "$SUPPORT/profiles.json"; fi
 
 # 3. Останавливаем старые агенты, подменяем файлы, запускаем заново.
 #    Если дальше что-то сломается, агенты всё равно поднимутся (trap), чтобы Touch Bar не остался без приложения.
