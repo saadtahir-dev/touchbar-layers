@@ -1,4 +1,4 @@
 {
-  "location": { "auto": true },
+  "location": { "auto": false },
   "weather": { "name": "Cupertino", "lat": 37.33, "lon": -122.03 }
 }
